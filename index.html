@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="color-scheme" content="dark light">
+  <title>AMJB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* Terapkan tema tersimpan sebelum render pertama (hindari kedip) */
+    (function () {
+      try {
+        var t = localStorage.getItem('amjb_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2316a34a%27/%3E%3Cpath d=%27M16 24V13m0 0c0-4 3-6 7-6 0 4-3 6-7 6zm0 3c0-3-2-5-6-5 0 3 2 5 6 5z%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ SPLASH ============ -->
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <div class="brand-mark big"><i data-lucide="sprout"></i></div>
+    <div class="splash-title">AMJB</div>
+    <div class="skeleton-bar"></div>
+  </div>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <div class="login-top">
+        <span class="chip chip-ok"><span class="dot"></span> Sistem terenkripsi</span>
+        <span class="chip chip-ghost"><i data-lucide="hard-drive"></i> Google Drive Sync</span>
+      </div>
+      <div class="login-brand">
+        <div class="brand-mark big"><i data-lucide="sprout"></i></div>
+        <h1 id="loginTitle">AMJB</h1>
+        <p>Pencatatan Jual Beli Sawit &amp; Kayu</p>
+      </div>
+
+      <div class="label-row"><span class="label-sm">Pilih akun</span><span class="label-sm ok" id="loginHint"></span></div>
+      <div id="loginUsers" class="login-users" role="radiogroup" aria-label="Pilih akun"></div>
+
+      <div class="label-row"><span class="label-sm">PIN keamanan (6 digit)</span>
+        <button type="button" class="link-btn" id="pinToggle" aria-label="Tampilkan atau sembunyikan PIN"><i data-lucide="eye-off"></i> <span>Sembunyikan</span></button>
+      </div>
+      <div id="pinDots" class="pin-dots" aria-live="polite"></div>
+      <div id="loginErr" class="login-err" role="alert" hidden></div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="C" class="soft" aria-label="Hapus semua">C</button>
+        <button type="button" data-k="0">0</button>
+        <button type="button" data-k="B" class="soft" aria-label="Hapus satu digit"><i data-lucide="delete"></i></button>
+      </div>
+      <button type="button" class="btn btn-amber btn-block btn-lg" id="loginBtn" disabled>Masuk ke Dashboard <i data-lucide="arrow-right"></i></button>
+      <div class="login-foot">
+        <span class="ok"><i data-lucide="wifi-off"></i> Offline-first aktif</span>
+        <span id="loginSetupMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APLIKASI ============ -->
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi utama">
+      <div class="sb-brand">
+        <div class="brand-mark"><i data-lucide="sprout"></i></div>
+        <div><div class="sb-name" id="sbName">AMJB</div><div class="sb-sub" id="sbSub">AGRO FINTECH</div></div>
+      </div>
+      <nav id="sbNav" class="sb-nav"></nav>
+      <div class="sb-foot">
+        <div class="mini-ticker" id="sbTicker"></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="btnSearchM" aria-label="Cari"><i data-lucide="search"></i></button>
+        <div class="brand-m only-mobile"><div class="brand-mark sm"><i data-lucide="sprout"></i></div><b id="topTitle">AMJB</b></div>
+        <button class="search-box only-desk" id="btnSearch" aria-label="Cari transaksi, mitra, nomor tiket">
+          <i data-lucide="search"></i><span>Cari transaksi, mitra, nomor tiket…</span><kbd>/</kbd>
+        </button>
+        <div class="top-spacer"></div>
+        <div class="period" id="period" role="group" aria-label="Periode">
+          <button class="icon-btn sm" data-act="period-prev" aria-label="Bulan sebelumnya"><i data-lucide="chevron-left"></i></button>
+          <button class="period-label" data-act="period-pick" aria-label="Pilih periode"><i data-lucide="calendar"></i><span id="periodLabel">—</span></button>
+          <button class="icon-btn sm" data-act="period-next" aria-label="Bulan berikutnya"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <button class="btn btn-amber only-desk" data-act="quick-menu" id="btnNew"><i data-lucide="plus-circle"></i> Transaksi Baru</button>
+        <button class="icon-btn" id="syncBtn" data-act="sync-open" aria-label="Status sinkronisasi"><i data-lucide="cloud"></i><span class="badge-dot" id="syncDot" hidden></span></button>
+        <button class="icon-btn" data-act="theme" aria-label="Ganti tema terang/gelap"><i data-lucide="sun"></i></button>
+        <button class="user-chip only-desk" data-act="user-menu" aria-label="Menu pengguna">
+          <span class="avatar" id="avatar">A</span>
+          <span class="user-meta"><b id="userName">—</b><small id="userRole">—</small></span>
+        </button>
+      </header>
+
+      <main id="pages" class="pages" tabindex="-1">
+        <section class="page" id="page-dashboard" aria-label="Dashboard"></section>
+        <section class="page" id="page-sawit" aria-label="Transaksi Sawit"></section>
+        <section class="page" id="page-kayu" aria-label="Transaksi Kayu"></section>
+        <section class="page" id="page-biaya" aria-label="Biaya Operasional"></section>
+        <section class="page" id="page-mitra" aria-label="Mitra dan Utang Piutang"></section>
+        <section class="page" id="page-pribadi" aria-label="Keuangan Pribadi"></section>
+        <section class="page" id="page-laporan" aria-label="Laporan Laba Rugi"></section>
+        <section class="page" id="page-pengaturan" aria-label="Pengaturan"></section>
+      </main>
+    </div>
+
+    <nav id="bottomNav" class="bottom-nav" aria-label="Navigasi bawah"></nav>
+  </div>
+
+  <div id="layer"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
